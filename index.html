@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filtro de Suma Natural Asociada · Multi Generador NAT/DR9</title>
+<style>
+:root{
+  --bg:#06101d;
+  --panel:#101827;
+  --panel2:#0b1220;
+  --line:#243447;
+  --line2:#334155;
+  --cyan:#22d3ee;
+  --cyan2:#38bdf8;
+  --green:#22c55e;
+  --green2:#86efac;
+  --yellow:#facc15;
+  --orange:#fb923c;
+  --text:#e5e7eb;
+  --soft:#cbd5e1;
+  --muted:#94a3b8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Segoe UI, Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 18% 0%, rgba(34,211,238,.16), transparent 34%),
+    radial-gradient(circle at 85% 10%, rgba(34,197,94,.12), transparent 28%),
+    linear-gradient(135deg,#06101d,#0d1628 52%,#07111f);
+  line-height:1.6;
+}
+a{color:var(--cyan);text-decoration:none}
+.wrap{
+  width:min(1120px,100%);
+  margin:0 auto;
+  padding:0 22px;
+}
+header{
+  padding:54px 0 32px;
+}
+.hero{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:30px;
+  align-items:center;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  border-radius:999px;
+  border:1px solid rgba(34,211,238,.35);
+  background:rgba(2,6,23,.62);
+  color:var(--cyan);
+  font-size:13px;
+  font-weight:800;
+}
+h1{
+  margin:18px 0 14px;
+  color:var(--cyan2);
+  font-size:clamp(34px,5vw,62px);
+  line-height:1.05;
+  text-shadow:0 0 28px rgba(34,211,238,.18);
+}
+.lead{
+  margin:0 0 22px;
+  color:var(--soft);
+  font-size:clamp(17px,2vw,21px);
+}
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:22px;
+}
+.btn{
+  display:inline-block;
+  padding:12px 18px;
+  border-radius:12px;
+  border:1px solid var(--line2);
+  background:#111827;
+  color:var(--text);
+  font-weight:800;
+}
+.btn.primary{
+  background:linear-gradient(135deg,#06b6d4,#14b8a6);
+  color:#02130f;
+  border:0;
+}
+.card{
+  background:rgba(17,24,39,.9);
+  border:1px solid rgba(148,163,184,.2);
+  border-radius:24px;
+  padding:28px;
+  box-shadow:0 22px 64px rgba(0,0,0,.28);
+}
+main section{
+  margin:0 auto 28px;
+}
+h2{
+  margin:0 0 14px;
+  color:var(--cyan2);
+  font-size:clamp(25px,3vw,38px);
+  line-height:1.15;
+}
+h3{
+  margin:0 0 10px;
+  color:var(--cyan);
+  font-size:22px;
+}
+p{color:var(--soft);margin:0 0 14px}
+strong{color:#fff}
+.grid-2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.grid-3{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.mini{
+  background:#0b1220;
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:18px;
+}
+.callout{
+  background:rgba(34,211,238,.08);
+  border-left:4px solid var(--cyan);
+  border-radius:13px;
+  padding:16px 18px;
+  color:var(--soft);
+  margin-top:16px;
+}
+.warning{
+  background:rgba(250,204,21,.09);
+  border-left:4px solid var(--yellow);
+  border-radius:13px;
+  padding:16px 18px;
+  color:var(--soft);
+  margin-top:16px;
+}
+.flow{
+  counter-reset:step;
+  display:grid;
+  gap:12px;
+}
+.step{
+  display:grid;
+  grid-template-columns:46px 1fr;
+  gap:14px;
+  align-items:flex-start;
+  background:#0b1220;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:15px;
+}
+.step:before{
+  counter-increment:step;
+  content:counter(step);
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--cyan),var(--green));
+  color:#03130f;
+  font-weight:900;
+}
+.code{
+  display:block;
+  white-space:pre-wrap;
+  background:#020617;
+  border:1px solid var(--line2);
+  border-radius:15px;
+  padding:16px;
+  color:#dbeafe;
+  overflow:auto;
+  margin:14px 0;
+  font-family:Consolas, Monaco, monospace;
+}
+.cosmos{
+  position:relative;
+  min-height:520px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(34,211,238,.07), transparent 40%),
+    radial-gradient(circle at 24% 20%, rgba(250,204,21,.12), transparent 18%),
+    radial-gradient(circle at 82% 62%, rgba(34,197,94,.12), transparent 20%),
+    #040917;
+  border:1px solid rgba(34,211,238,.24);
+  border-radius:24px;
+  overflow:hidden;
+  padding:24px;
+}
+.cosmos:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(#fff 1px,transparent 1px),
+    radial-gradient(var(--cyan) 1px,transparent 1px);
+  background-size:44px 44px,76px 76px;
+  background-position:0 0,20px 16px;
+  opacity:.16;
+}
+.galaxy{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:170px 1fr;
+  gap:22px;
+  align-items:center;
+}
+.sun{
+  width:132px;
+  height:132px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  margin:auto;
+  background:
+    radial-gradient(circle,#fff2ab 0 18%,#facc15 32%,#f97316 72%,#7c2d12 100%);
+  color:#241900;
+  font-weight:1000;
+  font-size:28px;
+  box-shadow:0 0 58px rgba(250,204,21,.55),0 0 100px rgba(249,115,22,.2);
+}
+.orbits{display:grid;gap:12px}
+.orbit{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  background:rgba(2,6,23,.66);
+  border:1px solid rgba(148,163,184,.25);
+  border-radius:999px;
+  padding:10px 12px;
+}
+.planet{
+  min-width:88px;
+  height:36px;
+  border-radius:999px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#0ea5e9,#22d3ee);
+  color:#00131d;
+  font-weight:900;
+}
+.moons{display:flex;gap:6px;flex-wrap:wrap}
+.moon{
+  min-width:52px;
+  height:30px;
+  border-radius:7px;
+  display:grid;
+  place-items:center;
+  background:#22c55e;
+  color:#03160a;
+  font-family:Consolas,monospace;
+  font-weight:900;
+  font-size:12px;
+}
+.legend{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:18px;
+}
+.legend > div{
+  background:rgba(2,6,23,.72);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px;
+}
+button.btn{
+  cursor:pointer;
+  font-family:inherit;
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:28px 20px 52px;
+}
+@media(max-width:900px){
+  .hero,.grid-2,.grid-3,.galaxy,.legend{grid-template-columns:1fr}
+  header{padding-top:32px}
+  .sun{width:112px;height:112px;font-size:24px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <div>
+      <span class="badge">Multi Generador NAT / DR9 · Explicación para foro</span>
+      <h1>Filtro de Suma Natural Asociada</h1>
+      <p class="lead">Guía visual y práctica para entender cómo se usa el filtro avanzado que organiza las combinaciones por SDC, suma DR9 posicional y suma natural real.</p>
+      <div class="actions">
+        <a class="btn primary" href="#pasos">Ver pasos de uso</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Idea principal</h3>
+      <p>El filtro no se limita a preguntar cuánto suma una combinación. También estudia la ruta digital por la que esa combinación llega hasta su SDC final.</p>
+      <span class="code">SDC → SUMA DR9 → SUMA NATURAL</span>
+      <p>Para que el mapa aparezca en pantalla, primero hay que pulsar <strong>Analizar sumas NAT</strong>.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <div class="card">
+    <h2>Qué es este filtro</h2>
+    <p>Dentro de la pestaña <strong>Filtros Avanzados</strong> existe un panel llamado <strong>Suma natural asociada</strong>. Su función es permitir una selección mucho más precisa de combinaciones, organizándolas en tres niveles:</p>
+    <div class="grid-3">
+      <div class="mini"><h3>SDC</h3><p>Raíz digital final de la combinación. Agrupa las combinaciones en 9 familias principales.</p></div>
+      <div class="mini"><h3>SUMA DR9</h3><p>Suma de los valores DR9 de las posiciones de la combinación.</p></div>
+      <div class="mini"><h3>SUMA NAT</h3><p>Suma natural real de los números que componen la combinación.</p></div>
+    </div>
+    <div class="callout">
+      El filtro permite seleccionar una familia completa de SDC, una suma DR9 concreta dentro de esa familia, o una suma natural específica dentro de esa suma DR9.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>El universo de las 9 galaxias</h2>
+    <p>Una forma sencilla de entenderlo es imaginar que todo el universo de combinaciones se reparte en <strong>9 galaxias</strong>. Cada galaxia es un SDC. Dentro de cada galaxia orbitan distintos planetas, que son las sumas DR9. Y dentro de cada planeta habitan las sumas naturales reales que pueden producirse.</p>
+    <div class="cosmos">
+      <div class="galaxy">
+        <div class="sun">SDC 1</div>
+        <div class="orbits">
+          <div class="orbit"><span class="planet">ΣDR9 10</span><span class="moons"><span class="moon">46</span><span class="moon">55</span><span class="moon">64</span><span class="moon">73</span><span class="moon">82</span><span class="moon">91</span></span></div>
+          <div class="orbit"><span class="planet">ΣDR9 19</span><span class="moons"><span class="moon">100</span><span class="moon">109</span><span class="moon">118</span><span class="moon">127</span><span class="moon">136</span></span></div>
+          <div class="orbit"><span class="planet">ΣDR9 28</span><span class="moons"><span class="moon">145</span><span class="moon">154</span><span class="moon">163</span><span class="moon">172</span><span class="moon">181</span></span></div>
+        </div>
+      </div>
+      <div class="legend">
+        <div><h3>Galaxias</h3><p>Son los SDC del 1 al 9. Todo el desarrollo queda repartido entre esas nueve familias.</p></div>
+        <div><h3>Planetas</h3><p>Son las sumas DR9 posicionales que pertenecen a cada SDC.</p></div>
+        <div><h3>Habitantes</h3><p>Son las sumas naturales reales que existen dentro de cada planeta.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pasos">
+  <div class="card">
+    <h2>Cómo se usa paso a paso</h2>
+    <div class="flow">
+      <div class="step"><div><h3>Configurar Panel C</h3><p>Primero se define el universo base: <strong>V</strong>, <strong>K</strong> y números activos.</p></div></div>
+      <div class="step"><div><h3>Configurar la cuadrícula</h3><p>Después se ajusta la cuadrícula de posiciones, ya sea en modo <strong>NºNat</strong> o en modo <strong>Valores residuo / DR9</strong>.</p></div></div>
+      <div class="step"><div><h3>Entrar en Filtros Avanzados</h3><p>Dentro de esta pestaña se encuentra el panel <strong>Suma natural asociada</strong>.</p></div></div>
+      <div class="step"><div><h3>Pulsar Analizar sumas NAT</h3><p>Este paso es imprescindible. Si no se pulsa este botón, no se construye la cuadrícula visual donde se pueden seleccionar SDC, sumas DR9 y sumas NAT.</p></div></div>
+      <div class="step"><div><h3>Seleccionar lo que interesa</h3><p>Una vez construido el mapa visual, se pueden activar o desactivar familias completas de SDC, sumas DR9 concretas o sumas naturales individuales.</p></div></div>
+      <div class="step"><div><h3>Calcular</h3><p>Con el filtro activado, el programa solo dejará pasar las combinaciones que pertenezcan a las rutas seleccionadas.</p></div></div>
+    </div>
+    <div class="warning">
+      Si se cambia V, K, Panel C o la cuadrícula NAT/DR9, conviene volver a pulsar <strong>Analizar sumas NAT</strong>, porque el mapa de sumas posibles puede cambiar.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Ejemplo de ruta</h2>
+    <p>Una combinación queda situada en el mapa según la suma DR9 de sus posiciones, su SDC final y su suma natural real.</p>
+    <span class="code">Combinación:
+01, 04, 13, 15, 22, 45
+
+Valores DR9:
+1 + 4 + 4 + 6 + 4 + 9 = 28
+
+Suma DR9 posicional:
+28
+
+SDC:
+DR9(28) = 1
+
+Suma natural:
+01 + 04 + 13 + 15 + 22 + 45 = 100
+
+Ruta final:
+SDC 1 → SUMA DR9 28 → SUMA NAT 100</span>
+    <p>Con este criterio se puede pedir, por ejemplo, que solo pasen combinaciones del <strong>SDC 1</strong>, dentro de la <strong>suma DR9 28</strong> y con determinadas <strong>sumas naturales</strong>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Qué aporta frente a un filtro de suma normal</h2>
+    <p>Un filtro de suma normal solo permite decir algo como:</p>
+    <span class="code">Quiero combinaciones cuya suma natural esté entre 100 y 150.</span>
+    <p>El filtro de suma natural asociada permite algo más detallado:</p>
+    <span class="code">Quiero combinaciones del SDC 1,
+que pertenezcan a la SUMA DR9 28,
+y cuya SUMA NAT sea 100, 109 o 118.</span>
+    <div class="callout">
+      La diferencia es que la suma natural queda asociada a una ruta digital concreta, no tratada como un valor aislado.
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Filtro de Suma Natural Asociada · Multi Generador NAT / DR9
+</footer>
+
+</body>
+</html>
